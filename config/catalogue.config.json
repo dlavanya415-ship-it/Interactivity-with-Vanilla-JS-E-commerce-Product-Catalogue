@@ -1,0 +1,33 @@
+{
+  "appTitle": "Meridian Catalogue Console",
+  "catalogSize": 5000,
+  "defaultPageSize": 25,
+  "allowedPageSizes": [25, 50, 100],
+  "maxSearchLength": 80,
+  "maxAllowedPrice": 10000,
+  "minAllowedPrice": 0,
+  "currencyCode": "USD",
+  "locale": "en-US",
+  "lowStockThreshold": 12,
+  "serverHost": "127.0.0.1",
+  "serverPort": 3000,
+  "categories": [
+    "All",
+    "Studio Audio",
+    "Workspace Furniture",
+    "Precision Hardware",
+    "Task Lighting",
+    "Optical Instruments",
+    "Ceramics & Vessel",
+    "Field Equipment",
+    "Architectural Textile"
+  ],
+  "sortOptions": [
+    "sku-asc",
+    "price-asc",
+    "price-desc",
+    "stock-desc",
+    "rating-desc",
+    "name-asc"
+  ]
+}

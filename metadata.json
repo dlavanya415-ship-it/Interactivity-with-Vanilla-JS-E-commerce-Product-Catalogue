@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Catalogue Console",
+  "description": "Zero-library Vanilla JavaScript e-commerce product catalogue dashboard supporting 5,000 products, real-time filtering, KPI aggregation, strict sanitization, and measured execution benchmarks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

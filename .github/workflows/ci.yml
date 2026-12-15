@@ -1,0 +1,41 @@
+name: CI Verification
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install build tooling
+        run: npm ci || npm install --ignore-scripts
+
+      - name: Syntax and type checks
+        run: npm run lint
+
+      - name: Static security and zero-secret checks
+        run: npm run security:check
+
+      - name: Run full unit, edge-case, and 5,000-record tests
+        run: npm test
+
+      - name: Run 5,000-record instrumentation benchmark
+        run: npm run benchmark
+
+      - name: Build production bundle
+        run: npm run build

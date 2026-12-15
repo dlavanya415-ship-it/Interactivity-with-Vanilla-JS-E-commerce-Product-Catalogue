@@ -1,0 +1,23 @@
+services:
+  catalogue-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: meridian-catalogue-console:latest
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      APP_HOST: "0.0.0.0"
+      APP_PORT: "3000"
+      CATALOG_CONFIG_PATH: "./config/catalogue.config.json"
+      CATALOG_RECORD_COUNT: "5000"
+      CATALOG_DEFAULT_PAGE_SIZE: "25"
+      CATALOG_MAX_PRICE: "10000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 256m
+    restart: unless-stopped
